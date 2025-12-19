@@ -49,5 +49,5 @@ public class MyItem extends Item {
 
 
 >_Note:_
->_The provided code was written for version 1.20.1 specifically._
->_Code may vary depenging on the version._
+>_The provided example was written for version 1.20.1 specifically._
+>_Knowledge may vary depenging on the version._
