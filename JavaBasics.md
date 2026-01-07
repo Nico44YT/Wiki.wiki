@@ -95,6 +95,9 @@ Well the main distinction of these is which type of numbers to store and how lar
 `float`, `double` can also store Integer numbers but also decimals with them.
 
 
+**Really Technically Explenation Inbound**
+To answer the question of how large a number we can store we have to dive deep into how computers work, we need to dive into the binary world.
+
 Now what about the maximum / size?
 
 Your computer stores everything as 1's and 0's, from pictures of your cat to your favorite video games at the end it's just numbers being arranged in a special order.
@@ -103,4 +106,10 @@ But what does this have to do with the size limitation of our numbers now?
 
 Well there is something called a Byte, one singular Byte stores 8 Bits, so eight 1's and 0's.
 
-A Byte has 256 different states, so in theory you can store numbers from 0 - 255 in one Byte
+A Byte has 256 different states, so in theory you can store numbers from 0 - 255 in one Byte, but what about negative numbers?
+
+Well you need to somehow keep track of if a number is negative or not, the simplest way to tell if a number is negative is to say, that the most significant bit of a byte so the one all the way to the left. Is now a Flag or simply a Toggle, but your number range has now decreased from 255 to only 127.
+```
+V
+0000_000
+```
