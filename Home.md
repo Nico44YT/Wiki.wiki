@@ -1,5 +1,5 @@
 **Java**
-- [Hello World](https://github.com/Nico44YT/Wiki/wiki/JavaBasics#HelloWorld)
+- [Hello World](https://github.com/Nico44YT/Wiki/wiki/JavaBasics#Hello-World)
 
 **General Fabric**
 - [Custom Font](https://github.com/Nico44YT/Wiki/wiki/Custom-Font)
