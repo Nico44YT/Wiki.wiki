@@ -95,7 +95,7 @@ Well the main distinction of these is which type of numbers to store and how lar
 `float`, `double` can also store Integer numbers but also decimals with them.
 
 
-**Really Technically Explenation Inbound**
+## **Really Technically Explenation Inbound**
 
 To answer the question of how large a number we can store is, we have to dive deep into how computers work, precisely we need to dive into the world of binary.
 
@@ -121,4 +121,13 @@ With only one bit we can represent 2 states, 0 and 1.
 Now if we have two bits our range increases, we can now represent 4 states.
 So numbers from 0, 1, 2 and 3.
 
+** W.I.P **
+
+## Coming back to variables
+
+TLDR:
+- `byte`, `short`, `int`, `long` Only store whole numbers.
+- `float`, `double` Store whole numbers along with decimals.
+
+Rule of thumb use ints when you need to store a number, float if you want to store a number with decimals. And their bigger variants `long` for ints and `double` for floats if you want to store larger numbers.
 
