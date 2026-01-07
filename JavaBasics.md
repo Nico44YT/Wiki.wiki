@@ -31,7 +31,7 @@ public class HelloWorld {
 
 Now this might seem overwhelmingly much to simply print out Hello World, but I will explain everything later, for now it's not important.
 
-To finally see the magic words appear in our console wee will need to use `System.out.print`
+To finally see the magic words appear in our console we will need to use `System.out.print`
 
 ```java
 public class HelloWorld {
@@ -41,11 +41,11 @@ public class HelloWorld {
 }
 ```
 
-Now you might have some questions like what's the semicolon `;` or the quotations marks `"` for, well semicolons tell the compiler that this is the end of the this instruction. And the quotations are there to tell the compile to treat everything inside of them as text, and not instructions to execute.
+Now you might have some questions like what's the semicolon `;` or the quotations marks `"` for, well semicolons tell the compiler that this is the end of this instruction. And the quotations are there to tell the compiler to treat everything inside of them as text, and not instructions to execute.
 
 # Variables
 
-Variables simply let you store data, that is it.
+**Variables simply let you store data, that is it.**
 
 Let's say we want to modify our Hello World program to use a variable.
 
