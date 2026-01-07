@@ -94,7 +94,7 @@ Well the main distinction of these is which type of numbers to store and how lar
 
 `float`, `double` can also store Integer numbers but also decimals with them.
 
-
+[Skip technical explenation](https://github.com/Nico44YT/Wiki/wiki/JavaBasics#coming-back-to-variables)
 ## **Really Technically Explenation Inbound**
 
 To answer the question of how large a number we can store is, we have to dive deep into how computers work, precisely we need to dive into the world of binary.
