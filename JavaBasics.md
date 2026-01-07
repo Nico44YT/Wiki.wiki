@@ -42,3 +42,65 @@ public class HelloWorld {
 ```
 
 Now you might have some questions like what's the semicolon `;` or the quotations marks `"` for, well semicolons tell the compiler that this is the end of the this instruction. And the quotations are there to tell the compile to treat everything inside of them as text, and not instructions to execute.
+
+# Variables
+
+Variables simply let you store data, that is it.
+
+Let's say we want to modify our Hello World program to use a variable.
+
+Well we need to first tell it what type of variable we want to create,
+The most basic variable types are:
+- Integers
+- Floats
+- Booleans
+- Strings
+
+Integers and Floats let's you store numbers, Booleans only true/false, so we will need a String.
+
+```java
+public class HelloWorld {
+    public static void main(String[] args) {
+        String text = "Hello World";
+        System.out.print(text); // <- Prints Hello World
+    }
+}
+```
+
+To break down what happened we first look at how we created our variable,
+```java
+String text = "Hello World";
+```
+- `String` is the type of data we want to store.
+- `text` is the name of our variable.
+- `=` the equals sign tells the compiler to immediatally assign a value to our variable.
+- `"Hello World"` is simply the data we put in our variable.
+- `;` end of instruction.
+
+Now what if we want to store numbers, in java we have a few choices of what datatype to use for numbers:
+- `byte`
+- `short`
+- `int`
+- `long`
+- `float`
+- `double`
+
+But what are the differences between these?
+
+Well the main distinction of these is which type of numbers to store and how large that number can be.
+
+
+`byte`, `short`, `int`, `long` can only store Integer numbers so only whole numbers without any decimals.
+
+`float`, `double` can also store Integer numbers but also decimals with them.
+
+
+Now what about the maximum / size?
+
+Your computer stores everything as 1's and 0's, from pictures of your cat to your favorite video games at the end it's just numbers being arranged in a special order.
+
+But what does this have to do with the size limitation of our numbers now?
+
+Well there is something called a Byte, one singular Byte stores 8 Bits, so eight 1's and 0's.
+
+A Byte has 256 different states, so in theory you can store numbers from 0 - 255 in one Byte
