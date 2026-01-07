@@ -33,3 +33,24 @@ public class Main {
     }
 }
 ```
+
+
+
+
+```java
+public class Car {
+    public String color;
+    public int speed;
+    public static int maxSpeed = 120;
+
+    public Car(String color, int speed) {
+        this.color = color;
+        this.speed = speed;
+    }
+}
+```
+Now we have created a `static` variable with the value 120 already initialized.
+
+This `static` variable can now be accessed with ```Car.maxSpeed``` since we do not need an object.
+
+If you change a `static` variable anywhere it changes it value for everyone, but if you change a `non-static` variable it will only change for that one instance of that class.
