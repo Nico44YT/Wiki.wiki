@@ -1,7 +1,7 @@
 Mixins are a way to _somewhat_ easily modify vanilla behaviour (or even from other mods), without changing the actually code of the game.
 
 ## Setup
-**The following steps may be skipped if you used a mod template, tough it's still important to understand**
+**The following steps may be skipped if you used a mod template or mod generator, tough it's still important to understand**
 
 To use mixins a new file has to be created in your `src/main/resources` directory _(the same directory where your fabric.mod.json lives)_, the format being `mod_id.mixins.json` _(replace `mod_id` with your mod_id)_
 
