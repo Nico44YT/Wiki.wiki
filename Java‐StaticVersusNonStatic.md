@@ -54,4 +54,4 @@ Now we have created a `static` variable with the value 120 already initialized.
 
 This `static` variable can now be accessed with ```Car.maxSpeed``` since we do not need an object.
 
-If you change a `static` variable anywhere it changes it value for everyone, but if you change a `non-static` variable it will only change for that one instance of that class.
+If you change a `static` variable anywhere it changes its value for everyone, but if you change a `non-static` variable it will only change for that one instance of that class.
