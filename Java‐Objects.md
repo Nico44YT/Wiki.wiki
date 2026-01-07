@@ -20,3 +20,5 @@ public class Position {
 }
 ```
 See how we are not using `static`, that is because our Position can have different states for x and y in each copy. 
+
+For a greater explenation look [Here](https://github.com/Nico44YT/Wiki/wiki/Java%E2%80%90StaticVersusNonStatic)
