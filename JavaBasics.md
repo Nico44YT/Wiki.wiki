@@ -108,9 +108,17 @@ Well there is something called a Byte, one singular Byte stores 8 Bits, so eight
 A Byte has 256 different states, so in theory you can store numbers from 0 - 255 in one Byte, but what about negative numbers?
 
 Well you need to somehow keep track of if a number is negative or not, the simplest way to tell if a number is negative is to say, that the most significant bit of a byte so the one all the way to the left. Is now a Flag or simply a Toggle.
-
-You can still represent 255 different states but the effective number range has changed, from 0 - 255 to now -128 to 127
 ```
 V
 0000_0000
 ```
+You can still represent 255 different states but the effective number range has changed, from 0 - 255 to now -128 to 127.
+
+How do we know what number in a byte has what value, for simplicity we will take a Nibble, half of a Byte, so just 4-Bits.
+
+With only one bit we can represent 2 states, 0 and 1.
+
+Now if we have two bits our range increases, we can now represent 4 states.
+So numbers from 0, 1, 2 and 3.
+
+
