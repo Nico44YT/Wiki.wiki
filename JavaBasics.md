@@ -98,8 +98,6 @@ Well the main distinction of these is which type of numbers to store and how lar
 **Really Technically Explenation Inbound**
 To answer the question of how large a number we can store we have to dive deep into how computers work, we need to dive into the binary world.
 
-Now what about the maximum / size?
-
 Your computer stores everything as 1's and 0's, from pictures of your cat to your favorite video games at the end it's just numbers being arranged in a special order.
 
 But what does this have to do with the size limitation of our numbers now?
