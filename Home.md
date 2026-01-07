@@ -1,8 +1,8 @@
-### Java
+**Java**
 - [Hello World](https://github.com/Nico44YT/Wiki/wiki/)
 
-### General Fabric
+**General Fabric**
 - [Custom Font](https://github.com/Nico44YT/Wiki/wiki/Custom-Font)
 - [Mixins](https://github.com/Nico44YT/Wiki/wiki/Mixins)
 
-### Libraries
+**Libraries**
