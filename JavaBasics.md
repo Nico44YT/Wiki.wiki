@@ -109,7 +109,7 @@ A Byte has 256 different states, so in theory you can store numbers from 0 - 255
 
 Well you need to somehow keep track of if a number is negative or not, the simplest way to tell if a number is negative is to say, that the most significant bit of a byte so the one all the way to the left. Is now a Flag or simply a Toggle.
 
-You can still represent 255 different states but the effective number range has changed, from 0 - 255 now to -128 to 127
+You can still represent 255 different states but the effective number range has changed, from 0 - 255 to now -128 to 127
 ```
 V
 0000_0000
