@@ -129,5 +129,5 @@ TLDR:
 - `byte`, `short`, `int`, `long` Only store whole numbers.
 - `float`, `double` Store whole numbers along with decimals.
 
-Rule of thumb use ints when you need to store a number, float if you want to store a number with decimals. And their bigger variants `long` for ints and `double` for floats if you want to store larger numbers.
+Rule of thumb: use `int`s when you need to store a number, `float`s if you want to store a number with decimals. And their bigger variants `long` for ints and `double` for floats if you want to store larger numbers.
 
