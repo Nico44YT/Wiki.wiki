@@ -1,4 +1,4 @@
-Create a file in your mods asset folder called `font`
+Create a new folder in your mods asset folder called `font`
 
 ```
 resources
