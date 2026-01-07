@@ -11,7 +11,7 @@ print("Hello World")
 ```
 
 Java has Classes, Methods and Object.
-To start out we will always need a Class, tough in recent Java versions like 21+ that is not necessary anymore, for the sake of explenation we will need one tough.
+To start out we will always need a Class, _tough in recent Java versions like 21+ that is not necessary anymore, for the sake of explenation we will need one tough._
 
 ```java
 public class HelloWorld {
@@ -41,4 +41,4 @@ public class HelloWorld {
 }
 ```
 
-Now you might have some questions like what's the semicolon _( ; )_ or the quotations marks for, well the semicolon tells the compiler that this is the end of the instruction. And the quotations are there to tell the compile to treat everything inside of them as text, and not instructions to execute.
+Now you might have some questions like what's the semicolon `;` or the quotations marks `"` for, well semicolons tell the compiler that this is the end of the this instruction. And the quotations are there to tell the compile to treat everything inside of them as text, and not instructions to execute.
