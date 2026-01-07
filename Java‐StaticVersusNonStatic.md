@@ -29,7 +29,8 @@ public class Main {
         
         System.out.println(redCar.color); // <- This will print out the color of the redCar object
 
-        System.out.println(Car.color); // <- This is not possible! Because there is no object, we are trying to access color from the Class.
+        System.out.println(Car.color); // <- This is not possible! Because there is no object, 
+                                       //    we are trying to access color from the Class.
     }
 }
 ```
