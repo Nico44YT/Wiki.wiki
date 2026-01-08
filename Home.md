@@ -12,3 +12,6 @@
 
 **Libraries (Archived)**
 - [Liby](https://github.com/Nico44YT/Liby/wiki)
+
+**Resources**
+- [Icons](https://github.com/Nico44YT/Icons)
