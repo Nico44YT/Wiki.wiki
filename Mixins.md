@@ -69,7 +69,7 @@ Let's assume we want to add Bark into our mod that you can get from stripping a 
 
 ```java
 @Mixin(AxeItem.class) // <- This is the vanilla class we want our code to mix in (See the joke?)
-public class AxeItemMixin {
+public abstract class AxeItemMixin {
 
 }
 ```
@@ -77,4 +77,54 @@ public class AxeItemMixin {
 The convention is to name your Mixin class the same as the vanilla class just with Mixin at the end, AxeItem + Mixin = AxeItemMixin.
 That makes it easy trackdown bugs and for other developers to understand your codebase.
 
-If you look into the code of the AxeItem class there are multiple methods
+The easiest way to alter vanilla behaviour of a class is with `@Inject` it simply injects your own code into a vanilla method. @Inject has a few parameters, `id`, `method`, `target`, `slice`, `at`, `cancellable`, `locals`, `remap`, `require`, `expect`, `allow`, `constraints`, `order`. For now we will only discuss `method` and `at` those two are necessary, the others are optional.
+
+The `method` parameter indicates the method you want to inject your code into, in our example it's the `useOnBlock` method inside of `AxeItem`
+The `at` parameter indicates where inside of the method our code should get injected with the help of `@At`. The simplest are `HEAD`, `TAIL` and `RETURN`.
+
+
+`HEAD` injects the code at the head of a method, before any vanilla code is executed.
+```java
+private int example(CallbackInfo ci) {
+   // <--- Code is placed here
+   // Other vanilla code
+   return 0;
+}
+```
+
+`TAIL` injects the code at the end of a method, after all of the vanilla code got executed, but before the return statement is called.
+```java
+private int example(CallbackInfo ci) {
+   // Other vanilla code
+   if(value == 0) {
+       // Other vanilla code
+       return 1;
+   }
+   // More vanilla code
+   // <--- Code is placed here
+   return 0;
+}
+```
+
+`RETURN` injects the code at before every return statement of a method.
+```java
+private int example(CallbackInfo ci) {
+   // Other vanilla code
+   if(value == 0) {
+       // Other vanilla code
+       // <--- Code is placed here
+       return 1;
+   }
+   // More vanilla code
+   // <--- Code is placed here
+   return 0;
+}
+```
+
+
+```java
+@Inject(method = "useOnBlock", at = @At("HEAD"))
+private void mod_id$useOnBlock(ItemUsageContext context, CallbackInfoReturnable<ActionResult> cir) {
+
+}
+```
