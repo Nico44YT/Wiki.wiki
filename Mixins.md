@@ -82,12 +82,13 @@ That makes it easy trackdown bugs and for other developers to understand your co
 The easiest way to alter vanilla behaviour of a class is with `@Inject` it simply injects your own code into a vanilla method. @Inject has a few parameters, `id`, `method`, `target`, `slice`, `at`, `cancellable`, `locals`, `remap`, `require`, `expect`, `allow`, `constraints`, `order`. For now we will only discuss `method` and `at` those two are necessary, the others are optional.
 
 The `method` parameter indicates the method you want to inject your code into, in our example it's the `useOnBlock` method inside of `AxeItem`
-The `at` parameter indicates where inside of the method our code should get injected with the help of `@At`. The simplest are `HEAD`, `TAIL` and `RETURN`.
+The `at` parameter indicates where inside of the method our code should get injected with the help of `@At`. The simplest are `HEAD`, `TAIL`, `RETURN` and `INVOKE`.
 
 
 `HEAD` injects the code at the head of a method, before any vanilla code is executed.
 ```java
-private int example(CallbackInfo ci) {
+@Inject(method = "example", at = @At("HEAD"))
+private int example() {
    // <--- Code is placed here
    // Other vanilla code
    return 0;
@@ -96,7 +97,8 @@ private int example(CallbackInfo ci) {
 
 `TAIL` injects the code at the end of a method, after all of the vanilla code got executed, but before the return statement is called.
 ```java
-private int example(CallbackInfo ci) {
+@Inject(method = "example", at = @At("TAIL"))
+private int example() {
    // Other vanilla code
    if(value == 0) {
        // Other vanilla code
@@ -110,7 +112,8 @@ private int example(CallbackInfo ci) {
 
 `RETURN` injects the code at before every return statement of a method.
 ```java
-private int example(CallbackInfo ci) {
+@Inject(method = "example", at = @At("RETURN"))
+private int example() {
    // Other vanilla code
    if(value == 0) {
        // Other vanilla code
@@ -123,10 +126,31 @@ private int example(CallbackInfo ci) {
 }
 ```
 
+`INVOKE` is special from the others we've already looked it `INVOKE` requires another argument inside of `@At`, that being `target`.
+`INVOKE` lets you add code before a method is called in the vanilla method.
+
+```java
+@Inject(method = "example", at = @At("INVOKE", "Lnet/minecraft/path/to/class/SomeVanillaClass;executeSomeCode()V"))
+private int example() {
+   // Other vanilla code
+   if(value == 0) {
+       // <--- Code is placed here
+       SomeVanillaClass.executeSomeCode();
+       return 1;
+   }
+   // More vanilla code
+   // <--- Code is placed here
+   SomeVanillaClass.executeSomeCode();
+   return 0;
+}
+```
+
+
+Real world examples:
 
 ```java
 @Inject(method = "useOnBlock", at = @At("HEAD"))
 private void mod_id$useOnBlock(ItemUsageContext context, CallbackInfoReturnable<ActionResult> cir) {
-
+    System.out.println();
 }
 ```
