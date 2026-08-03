@@ -77,6 +77,8 @@ public abstract class AxeItemMixin {
 The convention is to name your Mixin class the same as the vanilla class just with Mixin at the end, AxeItem + Mixin = AxeItemMixin.
 That makes it easy trackdown bugs and for other developers to understand your codebase.
 
+# @Inject
+
 The easiest way to alter vanilla behaviour of a class is with `@Inject` it simply injects your own code into a vanilla method. @Inject has a few parameters, `id`, `method`, `target`, `slice`, `at`, `cancellable`, `locals`, `remap`, `require`, `expect`, `allow`, `constraints`, `order`. For now we will only discuss `method` and `at` those two are necessary, the others are optional.
 
 The `method` parameter indicates the method you want to inject your code into, in our example it's the `useOnBlock` method inside of `AxeItem`
