@@ -77,6 +77,13 @@ public abstract class AxeItemMixin {
 The convention is to name your Mixin class the same as the vanilla class just with Mixin at the end, AxeItem + Mixin = AxeItemMixin.
 That makes it easy trackdown bugs and for other developers to understand your codebase.
 
+* [@Inject](https://github.com/Nico44YT/Wiki/wiki/Mixins#inject)
+* [@WrapOperation](https://github.com/Nico44YT/Wiki/wiki/Mixins#wrapoperation)
+* [@WrapMethod](https://github.com/Nico44YT/Wiki/wiki/Mixins#wrapmethod)
+* [@Pseudo](https://github.com/Nico44YT/Wiki/wiki/Mixins#pseudo)
+
+***
+
 # @Inject
 
 The easiest way to alter vanilla behaviour of a class is with `@Inject` it simply injects your own code into a vanilla method. @Inject has a few parameters, `id`, `method`, `target`, `slice`, `at`, `cancellable`, `locals`, `remap`, `require`, `expect`, `allow`, `constraints`, `order`. For now we will only discuss `method` and `at` those two are necessary, the others are optional.
@@ -148,7 +155,7 @@ private int example() {
 Real world examples:
 
 This would print out the block position of the block that would be right clicked with an item of the `AxeItem` class.
-Note the method name, it's composed of two parts separated by a `$` sign, again this is convention. Normally `mod_id$injected_method_name`
+Note the method name, it's composed of two parts separated by a `$` sign, again this is convention. Normally `mod_id$injected_method_name` to easily figure out what mod is breaking what.
 ```java
 @Inject(method = "useOnBlock", at = @At("HEAD"))
 private void mod_id$useOnBlock(ItemUsageContext context, CallbackInfoReturnable<ActionResult> cir) {
