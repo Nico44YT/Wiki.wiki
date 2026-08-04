@@ -150,6 +150,6 @@ Real world examples:
 ```java
 @Inject(method = "useOnBlock", at = @At("HEAD"))
 private void mod_id$useOnBlock(ItemUsageContext context, CallbackInfoReturnable<ActionResult> cir) {
-    System.out.println();
+    System.out.println(context.getBlockPos);
 }
 ```
