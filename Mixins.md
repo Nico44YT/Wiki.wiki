@@ -147,6 +147,8 @@ private int example() {
 
 Real world examples:
 
+This would print out the block position of the block that would be right clicked with an item of the `AxeItem` class.
+Note the method name, it's composed of two parts separated by a `$` sign, again this is convention. Normally `mod_id$injected_method_name`
 ```java
 @Inject(method = "useOnBlock", at = @At("HEAD"))
 private void mod_id$useOnBlock(ItemUsageContext context, CallbackInfoReturnable<ActionResult> cir) {
