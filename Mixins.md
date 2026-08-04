@@ -89,7 +89,7 @@ The `at` parameter indicates where inside of the method our code should get inje
 ```java
 @Inject(method = "example", at = @At("HEAD"))
 private int example() {
-   // <--- Code is placed here
+   // <--- Injected Code is placed here
    // Other vanilla code
    return 0;
 }
@@ -105,7 +105,7 @@ private int example() {
        return 1;
    }
    // More vanilla code
-   // <--- Code is placed here
+   // <--- Injected Code is placed here
    return 0;
 }
 ```
@@ -117,11 +117,11 @@ private int example() {
    // Other vanilla code
    if(value == 0) {
        // Other vanilla code
-       // <--- Code is placed here
+       // <--- Injected Code is placed here
        return 1;
    }
    // More vanilla code
-   // <--- Code is placed here
+   // <--- Injected Code is placed here
    return 0;
 }
 ```
@@ -134,12 +134,11 @@ private int example() {
 private int example() {
    // Other vanilla code
    if(value == 0) {
-       // <--- Code is placed here
+       // <--- Injected Code is placed here
        SomeVanillaClass.executeSomeCode();
-       return 1;
    }
    // More vanilla code
-   // <--- Code is placed here
+   // <--- Injected Code is placed here
    SomeVanillaClass.executeSomeCode();
    return 0;
 }
