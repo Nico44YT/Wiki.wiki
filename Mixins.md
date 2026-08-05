@@ -162,3 +162,41 @@ private void mod_id$useOnBlock(ItemUsageContext context, CallbackInfoReturnable<
     System.out.println(context.getBlockPos);
 }
 ```
+
+# @WrapOperation
+
+If we want to change or redirect vanilla code execution without *severely* breaking other peoples mods `@WrapOperation` is the thing that's used.
+
+<img width="240" height="139" alt="image" src="https://github.com/user-attachments/assets/176e5c2b-2c1d-4a33-abed-4342f8d79dba" />
+
+*this is not actual minecraft game code*
+```java
+public class PigEntity extends AnimalEntity {
+    public PigEntity() {
+        super();
+    }
+
+    public void tick() {
+        if(isHungry) {
+            Block belowBlock = world.getBlock(this.getBlockPos().below());
+            if(canEat(belowBlock)) isHungry = false;
+        }
+    }
+
+    public boolean canEat(Block block) {
+        return block == Blocks.GRASS;
+    }
+}
+```
+So let's say we want to change the result of `canEat()` inside of `tick()`.
+
+```java
+@Mixin(PigEntity.class)
+public abstract class PigEntityMixin {
+    @WrapOperation(method = "tick()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/PigEntity;canEat(Lnet/minecraft/block/Block;)B")
+}
+```
+
+# @WrapMethod
+
+# @Pseudo
