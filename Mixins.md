@@ -176,27 +176,80 @@ public class PigEntity extends AnimalEntity {
         super();
     }
 
-    public void tick() {
+    public void onInteraction(PlayerEntity player, Item handItem) {
         if(isHungry) {
-            Block belowBlock = world.getBlock(this.getBlockPos().below());
-            if(canEat(belowBlock)) isHungry = false;
+            if(canEat(handItem)) isHungry = false;
         }
     }
 
-    public boolean canEat(Block block) {
-        return block == Blocks.GRASS;
+    public boolean canEat(Item item) {
+        return item == Items.WHEAT;
     }
 }
 ```
-So let's say we want to change the result of `canEat()` inside of `tick()`.
+So let's say we want to change the result of `canEat()` inside of `onInteraction()` so the pig can also eat apples.
+
+`original.call()` executes the original method so we need to supply it with every parameter necessary.
+We also could not execute it to alter the behaviour completely.
 
 ```java
 @Mixin(PigEntity.class)
 public abstract class PigEntityMixin {
-    @WrapOperation(method = "tick()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/PigEntity;canEat(Lnet/minecraft/block/Block;)B")
+    @WrapOperation(method = "tick()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/PigEntity;canEat(Lnet/minecraft/item/Item;)B"))
+    private boolean mod_id$canEat(Item item, Operation<Boolean> original) {
+        return item == Items.APPLE || original.call(item);
+    }
 }
 ```
 
+What essential is happening when `onInteraction()` is called inside of `PigEntity`:
+```java
+public void onInteraction(PlayerEntity player, Item handItem) {
+    if(isHungry) {
+        if(mod_id$canEat(item)) isHungry = false;
+    }
+}
+
+public boolean mod_id$canEat(Item item) {
+    return item == Items.APPLE || original$canEat(item);
+}
+
+public boolean original$canEat(Item item) {
+    return item == Items.WHEAT;
+}
+
+```
+
 # @WrapMethod
+In our previous example in `@WrapOperation` we altered the result of a method call inside another method, the down fall of this is we would need to change it in every method possible, that is simply not sensible or reasonable. That is why we can change the method result entirely with `@WrapMethod`.
+
+*we well reuse our `PigEntity` from before*
+```java
+public class PigEntity extends AnimalEntity {
+    public PigEntity() {
+        super();
+    }
+
+    public void onInteraction(PlayerEntity player, Item handItem) {
+        if(isHungry) {
+            if(canEat(handItem)) isHungry = false;
+        }
+    }
+
+    public boolean canEat(Item item) {
+        return item == Items.WHEAT;
+    }
+}
+```
+
+```java
+@Mixin(PigEntity.class)
+public abstract class PigEntityMixin {
+    @WrapMethod(method = "canEat")
+    private boolean mod_id$canEat(Item item, Operation<Boolean> original) {
+        return item == Items.APPLE || original.call(item);
+    }
+}
+```
 
 # @Pseudo
